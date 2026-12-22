@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0a0b0a;
+}
+
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background-color: #0a0b0a;
+  color: #eaece8;
+  overflow-x: hidden;
+}
+
+/* Subtle technical grid + grain overlay (pure CSS/SVG, zero raster bloat) */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(38, 43, 38, 0.38) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 43, 38, 0.38) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Animated hairline border accent */
+@keyframes borderScan {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.lime-scan-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #c6ff3e 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: borderScan 5s linear infinite;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #c6ff3e;
+  outline-offset: 2px;
+}
+
+/* Thin custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0b0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c332c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c6ff3e;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lime-scan-line { animation: none; background: #262b26; }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

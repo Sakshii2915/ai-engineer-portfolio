@@ -1,0 +1,177 @@
+import React, { useState } from 'react';
+import { ExternalLink, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
+import { projects } from '../data/projects';
+import StatusBadge from './StatusBadge';
+import ArchDiagram from './ArchDiagram';
+
+export default function ProofOfWork() {
+  const [expanded, setExpanded] = useState('datapilot');
+
+  return (
+    <section id="proof" className="reveal py-16 md:py-24 border-b border-line">
+      <div className="mb-12">
+        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-lime-acid mb-3">
+          // 02_proof_of_work
+        </div>
+        <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.02] max-w-3xl">
+          PROOF OF WORK — <span className="text-muted">DON&apos;T TAKE MY WORD FOR IT.</span>
+        </h2>
+        <p className="mt-4 text-sm md:text-base text-muted max-w-2xl">
+          Three audited AI engineering systems. Every badge, test count, and case study reflects actual local runs.
+          No live URLs are faked; all three demos honestly display <span className="font-mono text-status-offline">OFFLINE</span> until public deployment completes.
+        </p>
+      </div>
+
+      <div className="space-y-8">
+        {projects.map((p, idx) => {
+          const isOpen = expanded === p.id;
+          const total = p.testEvidence.passed + p.testEvidence.failed;
+          return (
+            <article
+              key={p.id}
+              id={`project-${p.id}`}
+              className="border border-line bg-surface/50 hover:border-lime-acid/50 transition-colors"
+            >
+              {/* Asymmetric editorial top bar */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-line">
+                <div className="lg:col-span-8 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-line">
+                  <div className="flex flex-wrap items-center gap-3 mb-4 font-mono text-[11px]">
+                    <span className="text-lime-acid font-semibold">{p.code}</span>
+                    <span className="text-line">|</span>
+                    <span className="text-muted">{p.file}</span>
+                    <StatusBadge status={p.status} title={p.statusNote} />
+                  </div>
+
+                  <h3 className="text-2xl md:text-4xl font-bold tracking-tight mb-2">{p.name}</h3>
+                  <p className="font-mono text-xs text-lime-acid/90 mb-4">{p.subtitle}</p>
+                  <p className="text-sm text-muted max-w-2xl leading-relaxed">{p.summary}</p>
+
+                  <div className="flex flex-wrap gap-1.5 mt-5">
+                    {p.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 border border-line bg-obsidian font-mono text-[10px] text-ink/80"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right evidence telemetry rail */}
+                <div className="lg:col-span-4 p-6 md:p-8 flex flex-col justify-between bg-panel/60">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted mb-3">
+                      VERIFIED LOCAL PYTEST
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 font-mono mb-3">
+                      <div className="border border-line bg-obsidian p-2.5">
+                        <div className="text-xl font-bold text-lime-acid">{p.testEvidence.passed}</div>
+                        <div className="text-[9px] text-muted uppercase">Passed</div>
+                      </div>
+                      <div className="border border-line bg-obsidian p-2.5">
+                        <div className={`text-xl font-bold ${p.testEvidence.failed ? 'text-status-offline' : 'text-ink'}`}>
+                          {p.testEvidence.failed}
+                        </div>
+                        <div className="text-[9px] text-muted uppercase">{p.testEvidence.failed ? 'Blocked' : 'Failed'}</div>
+                      </div>
+                      <div className="border border-line bg-obsidian p-2.5">
+                        <div className="text-xl font-bold text-ink">{p.testEvidence.runtime}</div>
+                        <div className="text-[9px] text-muted uppercase">/{total} run</div>
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-muted leading-relaxed">{p.testEvidence.note}</p>
+                  </div>
+
+                  <div className="mt-6 flex flex-col gap-2 font-mono text-[11px]">
+                    <a
+                      href={p.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-between px-3 py-2 border border-lime-acid text-lime-acid hover:bg-lime-acid hover:text-obsidian transition-colors font-semibold"
+                    >
+                      <span>VIEW SOURCE ON GITHUB</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      disabled
+                      className="inline-flex items-center justify-between px-3 py-2 border border-line text-muted cursor-not-allowed"
+                    >
+                      <span>LIVE DEMO (PENDING DEPLOY)</span>
+                      <span className="text-[10px] text-status-offline">OFFLINE</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Architecture + honest screenshot slot */}
+              <div className={`grid grid-cols-1 lg:grid-cols-12 ${idx % 2 === 1 ? 'lg:flex-row-reverse' : ''} border-b border-line`}>
+                <div className="lg:col-span-8 p-5 md:p-6 bg-obsidian/70 border-b lg:border-b-0 lg:border-r border-line">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted mb-3">
+                    ARCHITECTURE TOPOLOGY
+                  </div>
+                  <ArchDiagram projectId={p.id} />
+                </div>
+                <div className="lg:col-span-4 p-5 md:p-6 flex flex-col justify-center">
+                  <div className="border border-dashed border-line bg-obsidian/50 p-5 text-center font-mono text-[11px] text-muted">
+                    <div className="text-ink/80 mb-1">SCREENSHOT SLOT</div>
+                    <div>Pending live deployment — zero fabricated mockups.</div>
+                  </div>
+                  <p className="mt-3 font-mono text-[10px] text-muted leading-relaxed">
+                    <span className="text-ink/70">EVAL:</span> {p.benchmarkNote}
+                  </p>
+                </div>
+              </div>
+
+              {/* Expandable Case Study */}
+              <button
+                type="button"
+                onClick={() => setExpanded(isOpen ? null : p.id)}
+                className="w-full flex items-center justify-between px-6 py-3.5 font-mono text-xs text-ink hover:bg-panel transition-colors"
+                aria-expanded={isOpen}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-lime-acid" aria-hidden="true" />
+                  <span>{isOpen ? 'HIDE' : 'READ'} TECHNICAL CASE STUDY ({p.code})</span>
+                </span>
+                {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+
+              {isOpen && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 md:p-8 border-t border-line bg-obsidian/60 text-sm">
+                  <div>
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-status-offline mb-2">
+                      01 / Audit Findings
+                    </h4>
+                    <p className="text-muted leading-relaxed">{p.caseStudy.problem}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime-acid mb-2">
+                      02 / Engineering Fixes
+                    </h4>
+                    <ul className="space-y-1.5 text-ink/90 list-disc pl-4">
+                      {p.caseStudy.solution.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-status-partial mb-2">
+                      03 / Remaining Before Live
+                    </h4>
+                    <ul className="space-y-1.5 text-muted list-disc pl-4">
+                      {p.caseStudy.next.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

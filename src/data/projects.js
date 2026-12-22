@@ -112,7 +112,7 @@ export const projects = [
       python: '3.12.3',
       note: '36/36 pytest + full 9-step e2e_verify.py PASSED with real sentence-transformers all-MiniLM-L6-v2 and ALLOW_FALLBACK_EMBEDDINGS=false. Live Neon pgvector & OpenAI API remain pending deploy.',
     },
-    benchmarkNote: 'Measured local all-MiniLM-L6-v2: 384d, load 8.198s, 300.71ms/10 texts, 431.3 MB RSS (+21.2 MB delta), Top-1 1.0, MRR 1.0 (5-doc corpus). OpenAI text-embedding-3-small pending API key.',
+    benchmarkNote: 'Synthetic 5-document test corpus ONLY (not general production accuracy): all-MiniLM-L6-v2 measured 384d, 8.198s load, 300.71ms/10 texts, 431.3 MB RSS (+21.2 MB delta), 5/5 Top-1 / 1.0 MRR on that small smoke corpus. Production retrieval eval & OpenAI text-embedding-3-small comparison still pending.',
     caseStudy: {
       problem:
         'Broken backend Dockerfile COPY path, CUDA PyTorch bloat, Nginx 1 MB body cap vs 25 MB uploads, missing pgvector ::vector cast & HNSW index, missing rollback(), unused sanitize_filename(), RAM-buffering uploads, and silent MD5 random embeddings.',

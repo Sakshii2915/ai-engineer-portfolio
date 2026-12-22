@@ -200,7 +200,7 @@ export default function AiSystemsLab() {
               </span>
               <p className="text-ink/90">{sqlCheck.reason}</p>
               {sqlCheck.sanitized && (
-                <pre className="p-3 bg-obsidian border border-line text-lime-acid overflow-x-auto text-[11px]">
+                <pre className="p-3 bg-obsidian border border-line text-lime-acid whitespace-pre-wrap break-words text-[11px]">
                   {sqlCheck.sanitized}
                 </pre>
               )}

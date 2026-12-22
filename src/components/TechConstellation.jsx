@@ -3,6 +3,7 @@ import { skillNodes, skillEdges, skillGroups } from '../data/skills';
 
 export default function TechConstellation() {
   const [activeId, setActiveId] = useState('fastapi');
+  const [focusedId, setFocusedId] = useState(null);
   const [groupFilter, setGroupFilter] = useState('all');
 
   const nodeMap = Object.fromEntries(skillNodes.map((n) => [n.id, n]));
@@ -54,33 +55,44 @@ export default function TechConstellation() {
       <div className="grid grid-cols-1 lg:grid-cols-12 border border-line bg-obsidian">
         <div className="lg:col-span-8 p-4 md:p-6 border-b lg:border-b-0 lg:border-r border-line">
           <svg viewBox="0 0 100 100" className="w-full aspect-[16/10] bg-tech-grid" role="img" aria-label="Interactive technology constellation">
-            {skillEdges.map(([a, b]) => {
-              const na = nodeMap[a];
-              const nb = nodeMap[b];
-              const active = a === activeId || b === activeId;
-              return (
-                <line
-                  key={`${a}-${b}`}
-                  x1={na.x}
-                  y1={na.y}
-                  x2={nb.x}
-                  y2={nb.y}
-                  stroke={active ? '#C6FF3E' : '#262B26'}
-                  strokeWidth={active ? 0.55 : 0.3}
-                  opacity={active ? 0.95 : 0.7}
-                />
-              );
-            })}
+            {/* Edges never intercept pointer clicks */}
+            <g className="pointer-events-none">
+              {skillEdges.map(([a, b]) => {
+                const na = nodeMap[a];
+                const nb = nodeMap[b];
+                const active = a === activeId || b === activeId;
+                return (
+                  <line
+                    key={`${a}-${b}`}
+                    x1={na.x}
+                    y1={na.y}
+                    x2={nb.x}
+                    y2={nb.y}
+                    stroke={active ? '#C6FF3E' : '#262B26'}
+                    strokeWidth={active ? 0.55 : 0.3}
+                    opacity={active ? 0.95 : 0.65}
+                  />
+                );
+              })}
+            </g>
 
+            {/* Nodes rendered strictly above edges with generous hit target & opaque label pills */}
             {skillNodes.map((node) => {
               const lit = isHighlighted(node.id);
               const selected = node.id === activeId;
+              const isFocused = node.id === focusedId;
+              const pillWidth = Math.max(12, node.label.length * 2.15 + 3.2);
               return (
                 <g
                   key={node.id}
                   onClick={() => setActiveId(node.id)}
                   onMouseEnter={() => setActiveId(node.id)}
-                  className="cursor-pointer"
+                  onFocus={() => {
+                    setFocusedId(node.id);
+                    setActiveId(node.id);
+                  }}
+                  onBlur={() => setFocusedId(null)}
+                  className="cursor-pointer focus:outline-none"
                   role="button"
                   tabIndex={0}
                   aria-label={`Inspect ${node.label}`}
@@ -91,18 +103,43 @@ export default function TechConstellation() {
                     }
                   }}
                 >
+                  {/* Custom non-obscuring keyboard focus ring */}
+                  {isFocused && (
+                    <circle
+                      cx={node.x}
+                      cy={node.y}
+                      r={4.8}
+                      fill="none"
+                      stroke="#C6FF3E"
+                      strokeWidth={0.45}
+                      strokeDasharray="1.2 0.8"
+                    />
+                  )}
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r={selected ? 3.1 : 2.1}
+                    r={selected ? 3.0 : 2.1}
                     fill={selected ? '#C6FF3E' : lit ? '#EAECE8' : '#3C433C'}
+                  />
+                  {/* Transparent larger click/tap target */}
+                  <circle cx={node.x} cy={node.y} r={6} fill="transparent" />
+                  <rect
+                    x={node.x - pillWidth / 2}
+                    y={node.y - 8.2}
+                    width={pillWidth}
+                    height={4.6}
+                    rx={0.6}
+                    fill="#0A0B0A"
+                    fillOpacity={0.92}
+                    stroke={selected ? '#C6FF3E' : '#262B26'}
+                    strokeWidth={0.22}
                   />
                   <text
                     x={node.x}
-                    y={node.y - 4.2}
+                    y={node.y - 4.9}
                     textAnchor="middle"
                     fill={selected ? '#C6FF3E' : lit ? '#EAECE8' : '#6A7168'}
-                    fontSize="3.1"
+                    fontSize="2.7"
                     fontFamily="JetBrains Mono, monospace"
                     fontWeight={selected ? 700 : 400}
                   >
@@ -130,7 +167,7 @@ export default function TechConstellation() {
           </div>
 
           <div className="mt-6 pt-4 border-t border-line text-[10px] text-muted">
-            Hover or click any node to inspect real repository connections.
+            Hover, click, or press Tab/Enter on any node to inspect real repository connections.
           </div>
         </div>
       </div>

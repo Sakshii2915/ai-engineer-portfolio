@@ -26,19 +26,21 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  // Global Ctrl+K / Cmd+K shortcut
+  // Global Ctrl+K / Cmd+K shortcut + Escape closes mobile drawer
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
+      } else if (e.key === 'Escape') {
+        setMobileNavOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Scroll spy + scroll-triggered reveals
+  // Scroll spy + fast scroll-triggered reveals
   useEffect(() => {
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver(
@@ -49,7 +51,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.02, rootMargin: '0px 0px 80px 0px' }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
 

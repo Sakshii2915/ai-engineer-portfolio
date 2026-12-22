@@ -107,11 +107,13 @@ export default function ProofOfWork() {
 
               {/* Architecture + honest screenshot slot */}
               <div className={`grid grid-cols-1 lg:grid-cols-12 ${idx % 2 === 1 ? 'lg:flex-row-reverse' : ''} border-b border-line`}>
-                <div className="lg:col-span-8 p-5 md:p-6 bg-obsidian/70 border-b lg:border-b-0 lg:border-r border-line">
+                <div className="lg:col-span-8 p-5 md:p-6 bg-obsidian/70 border-b lg:border-b-0 lg:border-r border-line overflow-x-auto">
                   <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted mb-3">
                     ARCHITECTURE TOPOLOGY
                   </div>
-                  <ArchDiagram projectId={p.id} />
+                  <div className="min-w-[440px]">
+                    <ArchDiagram projectId={p.id} />
+                  </div>
                 </div>
                 <div className="lg:col-span-4 p-5 md:p-6 flex flex-col justify-center">
                   <div className="border border-dashed border-line bg-obsidian/50 p-5 text-center font-mono text-[11px] text-muted">

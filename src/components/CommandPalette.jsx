@@ -18,14 +18,30 @@ export default function CommandPalette({ open, onClose, onNavigate, onRunTermina
       run: () => onNavigate(item.id),
     }));
 
-    const projectActions = projects.map((p) => ({
-      id: `gh-${p.id}`,
-      group: 'Repositories',
-      label: `Open ${p.name} on GitHub`,
-      meta: p.code,
-      external: true,
-      run: () => window.open(p.githubUrl, '_blank', 'noopener,noreferrer'),
-    }));
+    const projectActions = projects.flatMap((p) => [
+      {
+        id: `jump-${p.id}`,
+        group: 'Proof of Work',
+        label: `Inspect ${p.name} case study`,
+        meta: p.file,
+        keywords: `${p.name} ${p.file} ${p.subtitle} ${p.stack.join(' ')}`.toLowerCase(),
+        run: () => {
+          onNavigate('proof');
+          setTimeout(() => {
+            document.getElementById(`project-${p.id}`)?.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        },
+      },
+      {
+        id: `gh-${p.id}`,
+        group: 'Repositories',
+        label: `Open ${p.name} on GitHub`,
+        meta: p.code,
+        keywords: `${p.name} ${p.file} ${p.stack.join(' ')} github`.toLowerCase(),
+        external: true,
+        run: () => window.open(p.githubUrl, '_blank', 'noopener,noreferrer'),
+      },
+    ]);
 
     const shellActions = ['help', 'projects', 'skills', 'about', 'experience', 'status', 'contact'].map(
       (cmd) => ({
@@ -61,7 +77,8 @@ export default function CommandPalette({ open, onClose, onNavigate, onRunTermina
       (a) =>
         a.label.toLowerCase().includes(q) ||
         a.group.toLowerCase().includes(q) ||
-        a.meta.toLowerCase().includes(q)
+        a.meta.toLowerCase().includes(q) ||
+        (a.keywords && a.keywords.includes(q))
     );
   }, [actions, query]);
 

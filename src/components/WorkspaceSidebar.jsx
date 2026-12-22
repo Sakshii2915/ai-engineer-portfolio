@@ -12,12 +12,23 @@ export const NAV_ITEMS = [
 ];
 
 export default function WorkspaceSidebar({ activeSection, onNavigate, mobileOpen, onCloseMobile }) {
-  const navContent = (
+  const navContent = (showClose = false) => (
     <div className="flex flex-col h-full justify-between p-4 font-mono text-[11px]">
       <div>
         <div className="text-[10px] uppercase tracking-[0.18em] text-muted px-2 mb-3 flex items-center justify-between">
           <span>EXPLORER</span>
-          <span className="text-lime-acid">v1.0</span>
+          {showClose ? (
+            <button
+              type="button"
+              onClick={onCloseMobile}
+              className="px-2 py-0.5 border border-line text-ink hover:border-lime-acid hover:text-lime-acid transition-colors"
+              aria-label="Close navigation drawer"
+            >
+              ESC ✕
+            </button>
+          ) : (
+            <span className="text-lime-acid">v1.0</span>
+          )}
         </div>
 
         <nav aria-label="Workspace navigation" className="space-y-1">
@@ -76,14 +87,14 @@ export default function WorkspaceSidebar({ activeSection, onNavigate, mobileOpen
     <>
       {/* Desktop rail */}
       <aside className="hidden lg:block w-60 shrink-0 border-r border-line bg-surface/60 sticky top-[49px] h-[calc(100vh-49px)] overflow-y-auto">
-        {navContent}
+        {navContent(false)}
       </aside>
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
+        <div className="lg:hidden fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label="Workspace navigation drawer">
           <div className="w-64 bg-surface border-r border-line h-full overflow-y-auto shadow-2xl">
-            {navContent}
+            {navContent(true)}
           </div>
           <button
             type="button"

@@ -43,7 +43,7 @@ export default function CommandPalette({ open, onClose, onNavigate, onRunTermina
       },
     ]);
 
-    const shellActions = ['help', 'projects', 'skills', 'about', 'experience', 'status', 'contact'].map(
+    const shellActions = ['help', 'whoami', 'about', 'projects', 'skills', 'experience', 'education', 'certs', 'status', 'contact'].map(
       (cmd) => ({
         id: `cmd-${cmd}`,
         group: 'Terminal',
@@ -62,8 +62,29 @@ export default function CommandPalette({ open, onClose, onNavigate, onRunTermina
         group: 'Links',
         label: 'Open GitHub Profile',
         meta: profile.handle,
+        keywords: 'github sakshi code repos',
         external: true,
         run: () => window.open(profile.links.github, '_blank', 'noopener,noreferrer'),
+      },
+      {
+        id: 'ext-linkedin',
+        group: 'Links',
+        label: 'Open LinkedIn Profile',
+        meta: 'linkedin',
+        keywords: 'linkedin sakshi sarswat connect profile',
+        external: true,
+        run: () => window.open(profile.links.linkedin, '_blank', 'noopener,noreferrer'),
+      },
+      {
+        id: 'ext-email',
+        group: 'Links',
+        label: `Email ${profile.links.email}`,
+        meta: 'mailto',
+        keywords: 'email mail contact sakshi',
+        external: true,
+        run: () => {
+          window.location.href = `mailto:${profile.links.email}`;
+        },
       },
     ];
 

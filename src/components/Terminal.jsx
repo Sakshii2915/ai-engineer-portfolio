@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
-import { skillNodes } from '../data/skills';
+import { skillCategories } from '../data/skills';
 
-const QUICK_COMMANDS = ['help', 'about', 'projects', 'skills', 'status', 'contact', 'clear'];
+const QUICK_COMMANDS = ['help', 'about', 'projects', 'skills', 'experience', 'education', 'certs', 'contact', 'clear'];
 
 function runCommand(raw) {
   const clean = raw.trim();
@@ -17,29 +17,31 @@ function runCommand(raw) {
       return [
         'Available commands:',
         '  help            Show this command index',
-        '  about           Role & engineering focus',
+        '  whoami          Print engineer identity & specialization',
+        '  about           Role, background & engineering focus',
         '  projects        List audited AI systems + real test counts',
-        '  skills          List core stack & mapped repositories',
-        '  experience      Summary of engineering work',
+        '  skills          List all 5 skill categories',
+        '  experience      Internship & engineering timeline summary',
+        '  education       Degree & academic timeline',
+        '  certs           Verified certification list',
         '  status          Honest live deployment status (no fake LIVE)',
-        '  contact         GitHub, LinkedIn, and email links',
+        '  contact         Email, GitHub & LinkedIn links',
         '  open <name>     Jump to project (agentverse | rag | datapilot)',
         '  ls              List workspace files',
-        '  whoami          Print current engineer handle',
         '  clear           Clear terminal output',
       ];
     case 'whoami':
-      return [`${profile.handle} — ${profile.roleLine}`];
+      return [`${profile.name} (${profile.handle}) — ${profile.roleLine}`];
     case 'ls':
       return [
-        '00_hero.tsx   01_workspace.sh   02_proof_of_work/   03_ai_systems.lab',
-        '04_experience.md   05_stack.graph   06_contact.sh',
+        '00_hero.tsx       01_about.md        02_workspace.sh',
+        '03_proof_of_work/ 04_ai_systems.lab  05_experience.md',
+        '06_education.log  07_stack.graph     08_contact.sh',
       ];
     case 'about':
       return [
-        profile.headline,
+        `${profile.name} — ${profile.roleLine}`,
         profile.summary,
-        `Focus: Generative AI · Agentic Systems · Backend Engineering`,
       ];
     case 'projects':
       return projects.flatMap((p) => [
@@ -47,19 +49,32 @@ function runCommand(raw) {
         `        repo: ${p.githubUrl}`,
       ]);
     case 'skills':
-      return skillNodes.map((s) => `  • ${s.label.padEnd(15)} → ${s.projects.join(', ')}`);
+      return skillCategories.map(
+        (cat) => `  [${cat.code}] ${cat.label}: ${cat.items.map((i) => i.name).join(', ')}`
+      );
     case 'experience':
-      return profile.experience.map((e) => `  [${e.type}] ${e.role} (${e.period})`);
+      return profile.experience.map(
+        (e) => `  [${e.type}] ${e.role} @ ${e.org}${e.location ? ` (${e.location})` : ''} — ${e.period}`
+      );
+    case 'education':
+      return profile.education.map(
+        (edu) => `  ${edu.period} | ${edu.institution} — ${edu.degree} (${edu.metric})`
+      );
+    case 'certs':
+      return [
+        'Certifications (credential IDs/URLs not publicly listed):',
+        ...profile.certifications.map((c, i) => `  0${i + 1}. ${c.title} — ${c.issuer}`),
+      ];
     case 'status':
       return [
         'Deployment status (honest — verified only):',
-        ...projects.map((p) => `  ${p.name.padEnd(24)} ${p.status}  (${p.statusNote})`),
+        ...projects.map((p) => `  ${p.name.padEnd(28)} ${p.status}  (${p.statusNote})`),
       ];
     case 'contact':
       return [
+        `  Email    : ${profile.links.email}`,
         `  GitHub   : ${profile.links.github}`,
-        `  LinkedIn : ${profile.links.linkedin || 'Not configured yet (edit src/data/profile.js)'}`,
-        `  Email    : ${profile.links.email || 'Not configured yet (edit src/data/profile.js)'}`,
+        `  LinkedIn : ${profile.links.linkedin}`,
       ];
     case 'open': {
       const target = projects.find((p) => p.id.includes(arg) || p.name.toLowerCase().includes(arg));
@@ -77,8 +92,8 @@ function runCommand(raw) {
 
 export default function Terminal({ queuedCommand, onQueuedConsumed, compact = false }) {
   const [lines, setLines] = useState([
-    { type: 'sys', text: 'guest@sakshii2915.os — interactive portfolio shell ready.' },
-    { type: 'sys', text: "Type 'help' or click a command chip below. (Ctrl+K opens palette.)" },
+    { type: 'sys', text: `${profile.handle}@dev-os — interactive portfolio shell ready.` },
+    { type: 'sys', text: `Identity: ${profile.name} | Type 'help' or click a command chip below.` },
   ]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState([]);
@@ -144,7 +159,7 @@ export default function Terminal({ queuedCommand, onQueuedConsumed, compact = fa
       <div className="flex items-center justify-between px-3 py-2 border-b border-line bg-panel text-[10px] text-muted">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-lime-acid" aria-hidden="true" />
-          <span className="uppercase tracking-widest text-ink">zsh — portfolio@local</span>
+          <span className="uppercase tracking-widest text-ink">zsh — {profile.handle}@dev-os</span>
         </div>
         <span>interactive shell</span>
       </div>

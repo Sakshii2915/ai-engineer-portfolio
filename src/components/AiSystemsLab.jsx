@@ -31,7 +31,7 @@ export default function AiSystemsLab() {
     <section id="lab" className="reveal py-16 md:py-24 border-b border-line">
       <div className="mb-10">
         <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-lime-acid mb-3">
-          // 03_ai_systems.lab
+          // 04_ai_systems.lab
         </div>
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight">AI SYSTEMS LAB</h2>
         <p className="mt-3 text-sm text-muted max-w-2xl">

@@ -1,14 +1,26 @@
 import React from 'react';
-import { FolderOpen, FileCode2, GitBranch, Terminal, Cpu, Mail, UserCheck } from 'lucide-react';
+import {
+  FolderOpen,
+  FileCode2,
+  GitBranch,
+  Terminal,
+  Cpu,
+  Mail,
+  UserCheck,
+  User,
+  GraduationCap,
+} from 'lucide-react';
 
 export const NAV_ITEMS = [
-  { id: 'hero', file: '00_hero.tsx', label: 'Hero & Shell', icon: Terminal },
-  { id: 'workspace', file: '01_workspace.sh', label: 'Dev Workspace', icon: FolderOpen },
-  { id: 'proof', file: '02_proof_of_work/', label: 'Proof of Work', icon: FileCode2 },
-  { id: 'lab', file: '03_ai_systems.lab', label: 'AI Systems Lab', icon: Cpu },
-  { id: 'experience', file: '04_experience.md', label: 'Experience', icon: UserCheck },
-  { id: 'stack', file: '05_stack.graph', label: 'Tech Constellation', icon: GitBranch },
-  { id: 'contact', file: '06_contact.sh', label: 'Contact', icon: Mail },
+  { id: 'hero', file: '00_hero.tsx', label: 'Hero & Status', icon: Terminal },
+  { id: 'about', file: '01_about.md', label: 'About Me', icon: User },
+  { id: 'workspace', file: '02_workspace.sh', label: 'Dev Workspace', icon: FolderOpen },
+  { id: 'proof', file: '03_proof_of_work/', label: 'Proof of Work', icon: FileCode2 },
+  { id: 'lab', file: '04_ai_systems.lab', label: 'AI Systems Lab', icon: Cpu },
+  { id: 'experience', file: '05_experience.md', label: 'Experience', icon: UserCheck },
+  { id: 'education', file: '06_education.log', label: 'Education & Certs', icon: GraduationCap },
+  { id: 'stack', file: '07_stack.graph', label: 'Tech Constellation', icon: GitBranch },
+  { id: 'contact', file: '08_contact.sh', label: 'Contact', icon: Mail },
 ];
 
 export default function WorkspaceSidebar({ activeSection, onNavigate, mobileOpen, onCloseMobile }) {
@@ -27,7 +39,7 @@ export default function WorkspaceSidebar({ activeSection, onNavigate, mobileOpen
               ESC ✕
             </button>
           ) : (
-            <span className="text-lime-acid">v1.0</span>
+            <span className="text-lime-acid">v1.1</span>
           )}
         </div>
 
@@ -75,9 +87,10 @@ export default function WorkspaceSidebar({ activeSection, onNavigate, mobileOpen
 
       <div className="border-t border-line pt-3 px-2 text-[10px] text-muted space-y-1">
         <div>SHORTCUT: <span className="text-ink">Ctrl+K</span></div>
+        <div>ENGINEER: <span className="text-ink">Sakshi Sarswat</span></div>
         <div>AUDIT: <span className="text-lime-acid">3 repos verified</span></div>
         <div className="text-[9px] leading-relaxed">
-          No fake telemetry. Metrics reflect real local pytest runs only.
+          No fake telemetry. Metrics reflect real resume data &amp; local pytest runs.
         </div>
       </div>
     </div>
@@ -85,12 +98,10 @@ export default function WorkspaceSidebar({ activeSection, onNavigate, mobileOpen
 
   return (
     <>
-      {/* Desktop rail */}
       <aside className="hidden lg:block w-60 shrink-0 border-r border-line bg-surface/60 sticky top-[49px] h-[calc(100vh-49px)] overflow-y-auto">
         {navContent(false)}
       </aside>
 
-      {/* Mobile drawer */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label="Workspace navigation drawer">
           <div className="w-64 bg-surface border-r border-line h-full overflow-y-auto shadow-2xl">

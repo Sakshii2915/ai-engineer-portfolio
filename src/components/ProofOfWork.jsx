@@ -11,7 +11,7 @@ export default function ProofOfWork() {
     <section id="proof" className="reveal py-16 md:py-24 border-b border-line">
       <div className="mb-12">
         <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-lime-acid mb-3">
-          // 02_proof_of_work
+          // 03_proof_of_work
         </div>
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.02] max-w-3xl">
           PROOF OF WORK — <span className="text-muted">DON&apos;T TAKE MY WORD FOR IT.</span>
@@ -56,6 +56,30 @@ export default function ProofOfWork() {
                       </span>
                     ))}
                   </div>
+
+                  {p.capabilities && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-5 font-mono text-[10px]">
+                      {p.capabilities.map((cap) => (
+                        <div
+                          key={cap.label}
+                          className="flex items-start gap-2 px-2.5 py-1.5 border border-line/70 bg-obsidian/50"
+                        >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1 ${
+                              cap.status === 'planned' ? 'bg-status-partial' : 'bg-lime-acid'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span className={cap.status === 'planned' ? 'text-muted' : 'text-ink/90'}>
+                            {cap.label}
+                            {cap.status === 'planned' && (
+                              <span className="ml-1 text-status-partial">(planned)</span>
+                            )}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Right evidence telemetry rail */}

@@ -86,7 +86,7 @@ export default function ArchDiagram({ projectId }) {
       <rect x="278" y="42" width="118" height="70" fill="#111311" stroke="#262B26" />
       <text x="337" y="68" textAnchor="middle" fill="#EAECE8" fontSize="9.5" fontFamily="JetBrains Mono,monospace">SQLGLOT AST</text>
       <text x="337" y="84" textAnchor="middle" fill="#8D948A" fontSize="7.5" fontFamily="JetBrains Mono,monospace">6-Table Allowlist</text>
-      <text x="337" y="98" textAnchor="middle" fill="#8D948A" fontSize="7.5" fontFamily="JetBrains Mono,monospace">Root LIMIT · No CTE</text>
+      <text x="337" y="98" textAnchor="middle" fill="#8D948A" fontSize="7.5" fontFamily="JetBrains Mono,monospace">Root LIMIT · No CTE Shadow</text>
 
       <line x1="396" y1="58" x2="424" y2="48" stroke="#C6FF3E" strokeWidth="1.2" />
       <rect x="424" y="20" width="130" height="52" fill="#151815" stroke="#C6FF3E" />

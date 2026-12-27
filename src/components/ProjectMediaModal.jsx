@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ChevronLeft, ChevronRight, Maximize2, Image as ImageIcon, Play } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Maximize2, Image as ImageIcon, Play, FileText } from 'lucide-react';
 
 export default function ProjectMediaModal({
   isOpen,
   onClose,
   projectName,
   video = null,
+  pdf = null,
   screenshots = [],
   initialTab = 'screenshots',
   activeIndex = 0,
@@ -74,6 +75,18 @@ export default function ProjectMediaModal({
           </div>
 
           <div className="flex items-center gap-2">
+            {pdf && (
+              <a
+                href={pdf.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-lime-acid/60 bg-obsidian text-lime-acid hover:bg-lime-acid hover:text-obsidian font-mono text-[11px] transition-colors"
+                title={pdf.title || 'Open exported PDF report'}
+              >
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">VIEW PDF REPORT</span>
+              </a>
+            )}
             {activeTab === 'screenshots' && current && (
               <a
                 href={current.src}

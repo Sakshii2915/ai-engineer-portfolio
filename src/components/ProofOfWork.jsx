@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, ChevronDown, ChevronUp, ShieldCheck, Images, Play } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronUp, ShieldCheck, Images, Play, FileText } from 'lucide-react';
 import { projects } from '../data/projects';
 import StatusBadge from './StatusBadge';
 import ArchDiagram from './ArchDiagram';
@@ -11,6 +11,7 @@ export default function ProofOfWork() {
     isOpen: false,
     projectName: '',
     video: null,
+    pdf: null,
     screenshots: [],
     initialTab: 'screenshots',
     activeIndex: 0,
@@ -19,11 +20,13 @@ export default function ProofOfWork() {
   const openGallery = (project, index = 0, tab = 'screenshots') => {
     const shots = project?.demoMedia?.screenshots || [];
     const vid = project?.demoMedia?.video || null;
+    const pdfDoc = project?.demoMedia?.pdf || null;
     if (!shots.length && !vid) return;
     setGalleryState({
       isOpen: true,
       projectName: project.name,
       video: vid,
+      pdf: pdfDoc,
       screenshots: shots,
       initialTab: tab,
       activeIndex: index,
@@ -40,8 +43,9 @@ export default function ProofOfWork() {
           PROOF OF WORK — <span className="text-muted">DON&apos;T TAKE MY WORD FOR IT.</span>
         </h2>
         <p className="mt-4 text-sm md:text-base text-muted max-w-2xl">
-          Three audited AI engineering systems. Every badge, test count, and case study reflects actual local runs.
-          No live URLs are faked; all three demos honestly display <span className="font-mono text-status-offline">OFFLINE</span> until public deployment completes.
+          Three audited AI engineering systems. Every badge, test count, and case study reflects actual runs.
+          DataPilot is <span className="font-mono text-lime-acid">LIVE</span>; AgentVerse and RAG Document Assistant
+          display <span className="font-mono text-status-offline">OFFLINE</span> while awaiting public deployment.
         </p>
       </div>
 
@@ -170,6 +174,18 @@ export default function ProofOfWork() {
                         <Play className="w-3.5 h-3.5 text-lime-acid" aria-hidden="true" />
                       </button>
                     )}
+                    {p.demoMedia?.pdf && (
+                      <a
+                        href={p.demoMedia.pdf.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-between px-3 py-2 border border-line bg-obsidian text-ink hover:border-lime-acid hover:text-lime-acid transition-colors font-semibold"
+                        title={p.demoMedia.pdf.title}
+                      >
+                        <span>OPEN SAMPLE PDF REPORT</span>
+                        <FileText className="w-3.5 h-3.5 text-lime-acid" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -297,6 +313,7 @@ export default function ProofOfWork() {
         onClose={() => setGalleryState((prev) => ({ ...prev, isOpen: false }))}
         projectName={galleryState.projectName}
         video={galleryState.video}
+        pdf={galleryState.pdf}
         screenshots={galleryState.screenshots}
         initialTab={galleryState.initialTab}
         activeIndex={galleryState.activeIndex}

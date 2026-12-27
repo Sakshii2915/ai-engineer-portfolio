@@ -25,13 +25,13 @@ export default function ArchDiagram({ projectId }) {
 
         <line x1="406" y1="48" x2="434" y2="48" stroke="#262B26" strokeWidth="1.2" />
         <rect x="434" y="22" width="120" height="50" fill="#151815" stroke="#262B26" />
-        <text x="494" y="45" textAnchor="middle" fill="#EAECE8" fontSize="9" fontFamily="JetBrains Mono,monospace">OPENAI + TAVILY</text>
-        <text x="494" y="60" textAnchor="middle" fill="#8D948A" fontSize="7.5" fontFamily="JetBrains Mono,monospace">SSRF-Safe Scraper</text>
+        <text x="494" y="45" textAnchor="middle" fill="#EAECE8" fontSize="9" fontFamily="JetBrains Mono,monospace">GROQ + DDGS</text>
+        <text x="494" y="60" textAnchor="middle" fill="#8D948A" fontSize="7.5" fontFamily="JetBrains Mono,monospace">gpt-oss-20b · Filter</text>
 
         <line x1="406" y1="108" x2="434" y2="108" stroke="#262B26" strokeWidth="1.2" />
         <rect x="434" y="84" width="120" height="50" fill="#151815" stroke="#262B26" />
-        <text x="494" y="107" textAnchor="middle" fill="#EAECE8" fontSize="9" fontFamily="JetBrains Mono,monospace">POSTGRESQL 16</text>
-        <text x="494" y="122" textAnchor="middle" fill="#8D948A" fontSize="7.5" fontFamily="JetBrains Mono,monospace">6 Tables (Neon)</text>
+        <text x="494" y="107" textAnchor="middle" fill="#EAECE8" fontSize="9" fontFamily="JetBrains Mono,monospace">SQLITE / PG 16</text>
+        <text x="494" y="122" textAnchor="middle" fill="#8D948A" fontSize="7.5" fontFamily="JetBrains Mono,monospace">6 Tables · Local/Neon</text>
       </svg>
     );
   }

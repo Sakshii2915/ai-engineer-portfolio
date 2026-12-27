@@ -218,8 +218,8 @@ export default function App() {
                       ))}
                     </div>
                     <div className="border-t border-line pt-2 text-[10px] text-muted leading-relaxed">
-                      Demo Status: <span className="text-status-offline">3/3 OFFLINE</span> (pre-deploy).
-                      Zero fake telemetry or live badges.
+                      Demo Status: <span className="text-lime-acid">1/3 LIVE</span> (DataPilot) ·{' '}
+                      <span className="text-status-offline">2/3 OFFLINE</span> (AgentVerse, RAG Assistant — awaiting deployment).
                     </div>
                   </div>
 

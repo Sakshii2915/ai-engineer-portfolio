@@ -1,11 +1,34 @@
 import React, { useState } from 'react';
-import { ExternalLink, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronUp, ShieldCheck, Images, Play } from 'lucide-react';
 import { projects } from '../data/projects';
 import StatusBadge from './StatusBadge';
 import ArchDiagram from './ArchDiagram';
+import ProjectMediaModal from './ProjectMediaModal';
 
 export default function ProofOfWork() {
   const [expanded, setExpanded] = useState('datapilot');
+  const [galleryState, setGalleryState] = useState({
+    isOpen: false,
+    projectName: '',
+    video: null,
+    screenshots: [],
+    initialTab: 'screenshots',
+    activeIndex: 0,
+  });
+
+  const openGallery = (project, index = 0, tab = 'screenshots') => {
+    const shots = project?.demoMedia?.screenshots || [];
+    const vid = project?.demoMedia?.video || null;
+    if (!shots.length && !vid) return;
+    setGalleryState({
+      isOpen: true,
+      projectName: project.name,
+      video: vid,
+      screenshots: shots,
+      initialTab: tab,
+      activeIndex: index,
+    });
+  };
 
   return (
     <section id="proof" className="reveal py-16 md:py-24 border-b border-line">
@@ -125,6 +148,16 @@ export default function ProofOfWork() {
                       <span>LIVE DEMO (PENDING DEPLOY)</span>
                       <span className="text-[10px] text-status-offline">OFFLINE</span>
                     </button>
+                    {p.demoMedia?.video && (
+                      <button
+                        type="button"
+                        onClick={() => openGallery(p, 0, 'video')}
+                        className="inline-flex items-center justify-between px-3 py-2 border border-line bg-obsidian text-ink hover:border-lime-acid hover:text-lime-acid transition-colors font-semibold"
+                      >
+                        <span>WATCH LOCAL WALKTHROUGH</span>
+                        <Play className="w-3.5 h-3.5 text-lime-acid" aria-hidden="true" />
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -140,10 +173,58 @@ export default function ProofOfWork() {
                   </div>
                 </div>
                 <div className="lg:col-span-4 p-5 md:p-6 flex flex-col justify-center">
-                  <div className="border border-dashed border-line bg-obsidian/50 p-5 text-center font-mono text-[11px] text-muted">
-                    <div className="text-ink/80 mb-1">SCREENSHOT SLOT</div>
-                    <div>Pending live deployment — zero fabricated mockups.</div>
-                  </div>
+                  {p.demoMedia?.screenshots?.length ? (
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                        <span>VERIFIED LOCAL CAPTURES</span>
+                        <span className="text-lime-acid">{p.demoMedia.screenshots.length} SHOTS</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => openGallery(p, 0)}
+                        className="group relative block w-full border border-line bg-obsidian overflow-hidden hover:border-lime-acid transition-colors text-left"
+                      >
+                        <img
+                          src={p.demoMedia.screenshots[0].src}
+                          alt={p.demoMedia.screenshots[0].alt}
+                          className="w-full h-36 object-cover object-top"
+                        />
+                        <div className="px-3 py-2 border-t border-line bg-panel/90 flex items-center justify-between font-mono text-[10px]">
+                          <span className="text-ink/90 truncate pr-2">
+                            {p.demoMedia.screenshots[0].caption.split('—')[0].trim()}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-lime-acid shrink-0 font-semibold">
+                            <Images className="w-3 h-3" aria-hidden="true" />
+                            <span>VIEW GALLERY</span>
+                          </span>
+                        </div>
+                      </button>
+
+                      <div className="grid grid-cols-5 gap-1.5">
+                        {p.demoMedia.screenshots.map((shot, shotIdx) => (
+                          <button
+                            key={shot.src}
+                            type="button"
+                            onClick={() => openGallery(p, shotIdx)}
+                            title={shot.caption}
+                            className="border border-line bg-obsidian overflow-hidden hover:border-lime-acid transition-colors"
+                          >
+                            <img
+                              src={shot.src}
+                              alt={shot.alt}
+                              className="w-full h-9 object-cover object-top"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="border border-dashed border-line bg-obsidian/50 p-5 text-center font-mono text-[11px] text-muted">
+                      <div className="text-ink/80 mb-1">SCREENSHOT SLOT</div>
+                      <div>Pending live deployment — zero fabricated mockups.</div>
+                    </div>
+                  )}
                   <p className="mt-3 font-mono text-[10px] text-muted leading-relaxed">
                     <span className="text-ink/70">EVAL:</span> {p.benchmarkNote}
                   </p>
@@ -198,6 +279,17 @@ export default function ProofOfWork() {
           );
         })}
       </div>
+
+      <ProjectMediaModal
+        isOpen={galleryState.isOpen}
+        onClose={() => setGalleryState((prev) => ({ ...prev, isOpen: false }))}
+        projectName={galleryState.projectName}
+        video={galleryState.video}
+        screenshots={galleryState.screenshots}
+        initialTab={galleryState.initialTab}
+        activeIndex={galleryState.activeIndex}
+        onSelectIndex={(idx) => setGalleryState((prev) => ({ ...prev, activeIndex: idx }))}
+      />
     </section>
   );
 }

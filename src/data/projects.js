@@ -211,6 +211,40 @@ export const projects = [
       note: 'Includes 15 security regression tests (CTE shadowing, qualified CTE bypass, PG DoS functions, root LIMIT, LIMIT <= 0, SQLite RO URI, read-only demo 403, API auth 401, rate/daily limits 429, prompt delimiters).',
     },
     benchmarkNote: 'No live accuracy/latency numbers claimed — pending Neon PostgreSQL (datapilot_ro) + OpenAI verification.',
+    demoMedia: {
+      video: {
+        src: '/media/datapilot/walkthrough.mp4',
+        title: 'DataPilot — Live Groq Text-to-SQL & SQLGlot Security Walkthrough',
+        duration: '1:32',
+      },
+      screenshots: [
+        {
+          src: '/media/datapilot/01-dashboard-overview.png',
+          alt: 'DataPilot Dashboard Overview running in Groq Mode with live SQLite schema counts',
+          caption: 'Dashboard Overview — Live SQLite connection, SQLGlot AST Guard, Groq Mode (openai/gpt-oss-20b), and dynamic schema KPIs.',
+        },
+        {
+          src: '/media/datapilot/02-groq-query-assistant.png',
+          alt: 'DataPilot Query Assistant executing natural language to SQL via Groq and SQLGlot AST validation',
+          caption: 'AI Query Assistant — 5-stage pipeline in Groq Mode generating AST-validated SQL and grounded executive insights.',
+        },
+        {
+          src: '/media/datapilot/03-visual-analytics.png',
+          alt: 'DataPilot Visual Analytics Recharts line chart showing monthly revenue trend',
+          caption: 'Visual Analytics — Auto-selected Recharts Line chart plotting monthly revenue across 14 months of SQLite data.',
+        },
+        {
+          src: '/media/datapilot/04-schema-explorer.png',
+          alt: 'DataPilot Schema Explorer inspecting the orders table with primary keys, foreign keys, and sample values',
+          caption: 'Schema Explorer — Dynamic table inspection with PK/FK relationships and distinct categorical values for prompt grounding.',
+        },
+        {
+          src: '/media/datapilot/05-sqlglot-security-rejection.png',
+          alt: 'Swagger UI showing POST /api/query/validate rejecting DROP TABLE customers via SQLGlot AST',
+          caption: 'SQLGlot AST Security Gate — Rejecting DROP TABLE customers before database execution.',
+        },
+      ],
+    },
     caseStudy: {
       problem:
         'Backend Docker crashed on startup (COPY app/ app/ vs from backend.app...), SQLGlot validator allowed CTE shadowing of query_history, dangerous PG functions, subquery LIMIT bypass, and datapilot_ro was granted SELECT on query_history.',

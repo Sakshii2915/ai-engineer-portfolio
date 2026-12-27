@@ -188,10 +188,10 @@ export const projects = [
     file: 'sql_guard.ast',
     name: 'DataPilot',
     subtitle: 'Natural Language to SQL Analytics Agent',
-    status: 'OFFLINE',
-    statusNote: 'Hardened locally (40/40 pytest passed). Pending Render Free + Vercel Free + Neon Postgres (datapilot_ro) deployment.',
+    status: 'LIVE',
+    statusNote: 'Live on Vercel (Groq Mode openai/gpt-oss-20b + SQLite). Local pytest: 42 passed, 2 skipped.',
     githubUrl: 'https://github.com/Sakshii2915/datapilot',
-    liveUrl: null,
+    liveUrl: 'https://datapilot-blue.vercel.app',
     summary:
       'Translates natural-language analytics questions into schema-aware, AST-validated read-only SQL via OpenAI, executing through a strictly scoped PostgreSQL role with safety constraints, automated query correction, and safe CSV export.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'OpenAI API', 'pytest', 'Docker'],

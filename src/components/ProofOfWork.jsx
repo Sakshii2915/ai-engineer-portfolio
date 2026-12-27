@@ -140,14 +140,26 @@ export default function ProofOfWork() {
                       <span>VIEW SOURCE ON GITHUB</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
-                    <button
-                      type="button"
-                      disabled
-                      className="inline-flex items-center justify-between px-3 py-2 border border-line text-muted cursor-not-allowed"
-                    >
-                      <span>LIVE DEMO (PENDING DEPLOY)</span>
-                      <span className="text-[10px] text-status-offline">OFFLINE</span>
-                    </button>
+                    {p.liveUrl ? (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-between px-3 py-2 border border-lime-acid bg-lime-acid/10 text-lime-acid hover:bg-lime-acid hover:text-obsidian transition-colors font-semibold"
+                      >
+                        <span>OPEN LIVE DEMO</span>
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        className="inline-flex items-center justify-between px-3 py-2 border border-line text-muted cursor-not-allowed"
+                      >
+                        <span>LIVE DEMO (PENDING DEPLOY)</span>
+                        <span className="text-[10px] text-status-offline">OFFLINE</span>
+                      </button>
+                    )}
                     {p.demoMedia?.video && (
                       <button
                         type="button"

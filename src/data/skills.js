@@ -54,7 +54,7 @@ export const skillCategories = [
       { name: 'Docker', linkedNode: 'docker', note: 'Multi-stage non-root builds, Compose orchestration, and unprivileged Nginx.' },
       { name: 'AWS', linkedNode: 'docker', note: 'AWS Cloud Practitioner certified; cloud hosting & architecture fundamentals.' },
       { name: 'Linux', linkedNode: 'docker', note: 'Containerized runtime administration, permissions, and shell workflows.' },
-      { name: 'pytest', linkedNode: 'pytest', note: '121 passing automated tests (45 AgentVerse, 40 DataPilot, 36 RAG).' },
+      { name: 'pytest', linkedNode: 'pytest', note: '153 passing automated tests (77 AgentVerse, 40 DataPilot, 36 RAG).' },
       { name: 'LangSmith', linkedNode: 'langgraph', note: 'LLM/agent tracing & observability tool in AgentVerse stack.' },
       { name: 'MLflow', linkedNode: null, note: 'Experiment tracking and model lifecycle familiarity.' },
     ],
@@ -142,7 +142,7 @@ export const skillNodes = [
     x: 17,
     y: 76,
     projects: ['AgentVerse (45)', 'DataPilot (40)', 'RAG (36)'],
-    note: '121 passing automated tests covering API contracts, security regressions, AST safety, and SSRF/XSS.',
+    note: '153 passing automated tests covering API contracts, security regressions, AST safety, and SSRF/XSS.',
   },
   {
     id: 'docker',

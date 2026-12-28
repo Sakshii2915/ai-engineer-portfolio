@@ -79,7 +79,7 @@ export const profile = {
       label: 'Automated Testing',
       title: 'Evidence-First Verification',
       detail:
-        'Achieved 85% unit/integration test coverage at Safex Group and built 121 passing automated pytest tests across DataPilot (40), AgentVerse (45), and RAG Assistant (36).',
+        'Achieved 85% unit/integration test coverage at Safex Group and built 153 passing automated pytest tests across AgentVerse (77), DataPilot (40), and RAG Assistant (36).',
       tags: ['pytest', 'Integration Tests', 'Regression', 'Security Tests'],
     },
     {

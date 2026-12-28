@@ -41,7 +41,7 @@ export default function AboutSection() {
               <div className="text-[9px] text-muted uppercase mt-0.5">SQL Opt. Gain</div>
             </div>
             <div className="border border-line bg-obsidian p-3">
-              <div className="text-lg font-bold text-lime-acid">121</div>
+              <div className="text-lg font-bold text-lime-acid">153</div>
               <div className="text-[9px] text-muted uppercase mt-0.5">AI Repo Tests</div>
             </div>
           </div>

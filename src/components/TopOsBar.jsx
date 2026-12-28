@@ -30,7 +30,7 @@ export default function TopOsBar({ activeSection, onOpenPalette, mobileNavOpen, 
         <div className="flex items-center gap-3">
           <span className="hidden md:inline-flex items-center gap-1.5 text-[10px] tracking-widest uppercase text-muted border border-line px-2 py-1">
             <span className="w-1.5 h-1.5 rounded-full bg-lime-acid" aria-hidden="true" />
-            1/3 demos live (DataPilot)
+            2/3 demos live (AgentVerse, DataPilot)
           </span>
 
           <button

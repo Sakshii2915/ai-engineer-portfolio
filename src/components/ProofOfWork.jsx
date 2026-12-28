@@ -44,8 +44,8 @@ export default function ProofOfWork() {
         </h2>
         <p className="mt-4 text-sm md:text-base text-muted max-w-2xl">
           Three audited AI engineering systems. Every badge, test count, and case study reflects actual runs.
-          DataPilot and AgentVerse are <span className="font-mono text-lime-acid">LIVE</span>; RAG Document Assistant
-          displays <span className="font-mono text-status-offline">OFFLINE</span> while awaiting public deployment.
+          AgentVerse, RAG Document Assistant, and DataPilot are all{' '}
+          <span className="font-mono text-lime-acid">LIVE</span> and verified end-to-end.
         </p>
       </div>
 
